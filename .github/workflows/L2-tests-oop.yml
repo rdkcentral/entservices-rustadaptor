@@ -20,6 +20,7 @@ jobs:
     name: Build and run L2 tests
     runs-on: ubuntu-22.04
     strategy:
+      matrix:
         compiler: [ gcc, clang ]
         coverage: [ with-coverage, without-coverage ]
         exclude:
@@ -361,7 +362,6 @@ jobs:
           -DUSE_THUNDER_R4=ON
           -DPLUGIN_L2Tests=ON
           -DRDK_SERVICE_L2_TEST=ON
-          -DDS_FOUND=ON
           -DCMAKE_BUILD_TYPE=${{env.BUILD_TYPE}}
           -DPLUGIN_ANALYTICS_SIFT_BACKEND=ON
           -DPLUGIN_ANALYTICS_SIFT_2_0_ENABLED="true"
@@ -440,7 +440,6 @@ jobs:
           -DPLUGIN_L2Tests=ON
           -DRDK_SERVICE_L2_TEST=ON
           -DL2_TEST_OOP_RPC=ON
-          -DDS_FOUND=ON
           -DCMAKE_BUILD_TYPE=${{env.BUILD_TYPE}}
           &&
           cmake --build build/entservices-testframework -j8

@@ -20,6 +20,7 @@ jobs:
     name: Build and run L2 tests
     runs-on: ubuntu-22.04
     strategy:
+      matrix:
         compiler: [ gcc, clang ]
         coverage: [ with-coverage, without-coverage ]
         exclude:
@@ -373,7 +374,6 @@ jobs:
           -DUSE_THUNDER_R4=ON
           -DPLUGIN_L2Tests=ON
           -DRDK_SERVICE_L2_TEST=ON
-          -DDS_FOUND=ON
           -DCMAKE_BUILD_TYPE=${{env.BUILD_TYPE}}
           &&
           cmake --build build/entservices-deviceanddisplay -j8
@@ -473,7 +473,6 @@ jobs:
           -DRDK_SERVICE_L2_TEST=ON
           -DPLUGIN_STORAGE_MANAGER=ON
           -DPLUGIN_OCICONTAINER=ON
-          -DDS_FOUND=ON
           -DCMAKE_BUILD_TYPE=${{env.BUILD_TYPE}}
           &&
           cmake --build build/entservices-infra -j6
@@ -559,7 +558,6 @@ jobs:
           -DUSE_THUNDER_R4=ON
           -DPLUGIN_L2Tests=ON
           -DRDK_SERVICE_L2_TEST=ON
-          -DDS_FOUND=ON
           -DCMAKE_BUILD_TYPE=${{env.BUILD_TYPE}}
           &&
           cmake --build build/entservices-testframework -j8
