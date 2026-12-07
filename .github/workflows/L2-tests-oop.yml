@@ -11,7 +11,6 @@ on:
 env:
   BUILD_TYPE: Debug
   THUNDER_REF: "R4.4.1"
-  THUNDER_TOOLS_REF: "062634ddc942ca663fe50029d00978f513213ac7"
   INTERFACES_REF: "develop"
   AUTOMATICS_UNAME: ${{ secrets.AUTOMATICS_UNAME}}
   AUTOMATICS_PASSCODE: ${{ secrets. AUTOMATICS_PASSCODE}}
@@ -96,7 +95,7 @@ jobs:
         with:
           repository: rdkcentral/ThunderTools
           path: ThunderTools
-          ref: ${{env.THUNDER_TOOLS_REF}}
+          ref: R4.4.3
 
       - name: Checkout entservices-testframework
         uses: actions/checkout@v3
@@ -125,6 +124,12 @@ jobs:
           repository: rdkcentral/entservices-infra
           path: entservices-infra
           ref: develop
+
+      - name: Apply  ThunderTools
+        run: |
+          cd $GITHUB_WORKSPACE/ThunderTools
+          patch -p1 < $GITHUB_WORKSPACE/entservices-testframework/patches/00010-R4.4-Add-support-for-project-dir.patch
+          cd -
 
       - name: Build ThunderTools
         run: >
