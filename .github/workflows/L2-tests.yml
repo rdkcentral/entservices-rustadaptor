@@ -11,6 +11,7 @@ on:
 env:
   BUILD_TYPE: Debug
   THUNDER_REF: "R4.4.1"
+  THUNDER_TOOLS_REF: "062634ddc942ca663fe50029d00978f513213ac7"
   INTERFACES_REF: "develop"
   AUTOMATICS_UNAME: ${{ secrets.AUTOMATICS_UNAME}}
   AUTOMATICS_PASSCODE: ${{ secrets. AUTOMATICS_PASSCODE}}
@@ -83,7 +84,7 @@ jobs:
         with:
           repository: rdkcentral/ThunderTools
           path: ThunderTools
-          ref: R4.4.3
+          ref: ${{env.THUNDER_TOOLS_REF}}
 
       - name: Checkout entservices-infra
         if: ${{ inputs.caller_source == 'local' }}
@@ -132,12 +133,6 @@ jobs:
           git pull --depth=1 origin master
           mkdir -p $GITHUB_WORKSPACE/entservices-infra/ResourceManager
           cp essos/essos-resmgr.h $GITHUB_WORKSPACE/entservices-infra/ResourceManager/
-
-      - name: Apply patches ThunderTools
-        run: |  
-          cd $GITHUB_WORKSPACE/ThunderTools
-          patch -p1 < $GITHUB_WORKSPACE/entservices-testframework/patches/00010-R4.4-Add-support-for-project-dir.patch
-          cd -
 
       - name: Build ThunderTools
         run: >

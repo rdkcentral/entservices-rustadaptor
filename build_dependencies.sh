@@ -27,7 +27,10 @@ cd ..
 # Clone the required repositories
 
 
-git clone --branch  R4.4.3 https://github.com/rdkcentral/ThunderTools.git
+THUNDER_TOOLS_REF="062634ddc942ca663fe50029d00978f513213ac7"
+
+git clone https://github.com/rdkcentral/ThunderTools.git
+git -C ThunderTools checkout "${THUNDER_TOOLS_REF}"
 
 git clone --branch R4.4.1 https://github.com/rdkcentral/Thunder.git
 
@@ -39,7 +42,6 @@ git clone --branch develop https://github.com/rdkcentral/entservices-testframewo
 # Build Thunder-Tools
 echo "======================================================================================"
 cd ThunderTools
-patch -p1 < $GITHUB_WORKSPACE/entservices-testframework/patches/00010-R4.4-Add-support-for-project-dir.patch
 cd -
 
 
